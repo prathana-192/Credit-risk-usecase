@@ -1,0 +1,37 @@
+# Run from project root instead:
+#   docker compose up --build
+#
+# Or from this folder:
+#   docker compose -f docker-compose.yml up --build
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: credit_risk_backend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models
+    env_file:
+      - ../.env
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    container_name: credit_risk_frontend
+    working_dir: /app
+    volumes:
+      - ../src/ui/frontend:/app
+      # FIX: Anonymous volume isolates package installations from host friction
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host"
+    depends_on:
+      - backend
+    restart: unless-stopped

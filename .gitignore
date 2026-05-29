@@ -1,0 +1,36 @@
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pypy/
+
+# Environment Variables (Security)
+.env
+.env.*
+
+# Local Node.js / Vite packages (Frontend)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# CRITICAL: Large local artifacts (never commit to GitHub)
+data/*
+!data/README.md
+models/*
+!models/.gitkeep
+
+*.db
+*.sqlite
+*.sqlite3
+processed_train.csv
+processed_test.csv
+application_train.csv
+application_test.csv
+
+# IDE Configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
